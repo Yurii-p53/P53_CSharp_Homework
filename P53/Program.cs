@@ -12,9 +12,80 @@ namespace P53_CSharp
             Console.InputEncoding = Encoding.UTF8;
             Console.Title = "P53 C#";
 
+
+
+
             Console.ForegroundColor = ConsoleColor.White;
             Console.BackgroundColor = ConsoleColor.Blue;
             Console.Clear();
+
+
+            // 1
+
+
+
+            Vector vector = new Vector();
+
+            int[] a = { 1, 2, 3 };
+            int[] b = { 4, 5 };
+
+            Console.WriteLine("Одновим вектори:");
+
+            Console.WriteLine("+:");
+            vector.print(vector.sum(a, b));
+
+            Console.WriteLine("-:");
+            vector.print(vector.minus(a, b));
+
+            Console.WriteLine($"Скалярний добуток: {vector.scalar(a, b)}");
+
+            int[,] c = { { 1, 2 }, { 3, 4 } };
+            int[,] d = { { 5, 6 }, { 7, 8 } };
+
+            Console.WriteLine("Двовимірні вектори:");
+
+            Console.WriteLine("+:");
+            vector.print(vector.sum(c, d));
+
+            Console.WriteLine("-:");
+            vector.print(vector.minus(c, d));
+
+            Console.WriteLine($"Скалярний добуток: {vector.scalar(c, d)}");
+
+
+
+
+
+
+
+
+            // 2
+
+            Matrix matrix = new Matrix(2, 3);
+
+            matrix.input();
+
+            Console.WriteLine("Матриця:");
+            matrix.print();
+
+            Console.WriteLine($"Max: {matrix.max()}");
+            Console.WriteLine($"Min: {matrix.min()}");
+
+            Console.WriteLine("Перший рядок:");
+            matrix.print(0);
+
+            Console.WriteLine($"Max: {matrix.max(0)}");
+            Console.WriteLine($"Min: {matrix.min(0)}");
+
+
+
+
+
+
+
+
+
+
 
             // 1
 
@@ -259,339 +330,339 @@ namespace P53_CSharp
 
 
 
-            Random rnd = new Random();
-
-            // 1 //
-
-            int[] A = new int[5];
-            double[,] B = new double[3, 4];
-
-            for (int i = 0; i < A.Length; i++)
-            {
-                A[i] = int.Parse(Console.ReadLine());
-            }
-
-            for (int i = 0; i < B.GetLength(0); i++)
-            {
-                for (int j = 0; j < B.GetLength(1); j++)
-                {
-                    B[i, j] = rnd.Next(0, 101) / 10.0;
-                }
-            }
-
-            foreach (int item in A)
-            {
-                Console.Write(item + " ");
-            }
-            Console.WriteLine();
-
-            for (int i = 0; i < B.GetLength(0); i++)
-            {
-                for (int j = 0; j < B.GetLength(1); j++)
-                {
-                    Console.Write(B[i, j] + "\t");
-                }
-                Console.WriteLine();
-            }
-
-            double max = A[0];
-            double min = A[0];
-            double sum = 0;
-            double prod = 1;
-            int even = 0;
-            double oddColumns = 0;
-
-            foreach (int item in A)
-            {
-                if (item > max) max = item;
-                if (item < min) min = item;
-
-                sum += item;
-                prod *= item;
-
-                if (item % 2 == 0)
-                {
-                    even += item;
-                }
-            }
-
-            for (int i = 0; i < B.GetLength(0); i++)
-            {
-                for (int j = 0; j < B.GetLength(1); j++)
-                {
-                    if (B[i, j] > max) max = B[i, j];
-                    if (B[i, j] < min) min = B[i, j];
-
-                    sum += B[i, j];
-                    prod *= B[i, j];
-
-                    if (j % 2 == 0)
-                    {
-                        oddColumns += B[i, j];
-                    }
-                }
-            }
-
-            Console.WriteLine("Max: " + max);
-            Console.WriteLine("Min: " + min);
-            Console.WriteLine("Sum: " + sum);
-            Console.WriteLine("Prod: " + prod);
-            Console.WriteLine("Even A: " + even);
-            Console.WriteLine("Odd columns B: " + oddColumns);
-
-            // 2 //
-
-            int[,] arr = new int[5, 5];
-
-            int minIndex = 0;
-            int maxIndex = 0;
-
-            for (int i = 0; i < 5; i++)
-            {
-                for (int j = 0; j < 5; j++)
-                {
-                    arr[i, j] = rnd.Next(-100, 101);
-                    Console.Write(arr[i, j] + "\t");
-
-                    int index = i * 5 + j;
-
-                    if (arr[i, j] < arr[minIndex / 5, minIndex % 5])
-                    {
-                        minIndex = index;
-                    }
-
-                    if (arr[i, j] > arr[maxIndex / 5, maxIndex % 5])
-                    {
-                        maxIndex = index;
-                    }
-                }
-                Console.WriteLine();
-            }
-
-            int start = minIndex;
-            int end = maxIndex;
-
-            if (start > end)
-            {
-                int t = start;
-                start = end;
-                end = t;
-            }
-
-            int sumBetween = 0;
-
-            for (int i = start + 1; i < end; i++)
-            {
-                sumBetween += arr[i / 5, i % 5];
-            }
-
-            Console.WriteLine("Sum: " + sumBetween);
-
-            // 3 //
-
-            string s = Console.ReadLine();
-
-            int shift = 3;
-            string encrypted = "";
-
-            for (int i = 0; i < s.Length; i++)
-            {
-                char ch = s[i];
-
-                if (ch >= 'a' && ch <= 'z')
-                {
-                    ch = (char)('a' + (ch - 'a' + shift) % 26);
-                }
-                else if (ch >= 'A' && ch <= 'Z')
-                {
-                    ch = (char)('A' + (ch - 'A' + shift) % 26);
-                }
-
-                encrypted += ch;
-            }
-
-            Console.WriteLine(encrypted);
-
-            string decrypted = "";
-
-            for (int i = 0; i < encrypted.Length; i++)
-            {
-                char ch = encrypted[i];
-
-                if (ch >= 'a' && ch <= 'z')
-                {
-                    ch = (char)('a' + (ch - 'a' - shift + 26) % 26);
-                }
-                else if (ch >= 'A' && ch <= 'Z')
-                {
-                    ch = (char)('A' + (ch - 'A' - shift + 26) % 26);
-                }
-
-                decrypted += ch;
-            }
-
-            Console.WriteLine(decrypted);
-
-            // 4 //
-
-            int[,] M1 = new int[2, 2];
-            int[,] M2 = new int[2, 2];
-
-            for (int i = 0; i < 2; i++)
-            {
-                for (int j = 0; j < 2; j++)
-                {
-                    M1[i, j] = int.Parse(Console.ReadLine());
-                }
-            }
-
-            for (int i = 0; i < 2; i++)
-            {
-                for (int j = 0; j < 2; j++)
-                {
-                    M2[i, j] = int.Parse(Console.ReadLine());
-                }
-            }
-
-            int num = int.Parse(Console.ReadLine());
-
-            for (int i = 0; i < 2; i++)
-            {
-                for (int j = 0; j < 2; j++)
-                {
-                    Console.Write(M1[i, j] * num + "\t");
-                }
-                Console.WriteLine();
-            }
-
-            for (int i = 0; i < 2; i++)
-            {
-                for (int j = 0; j < 2; j++)
-                {
-                    Console.Write((M1[i, j] + M2[i, j]) + "\t");
-                }
-                Console.WriteLine();
-            }
-
-            for (int i = 0; i < 2; i++)
-            {
-                for (int j = 0; j < 2; j++)
-                {
-                    int res = 0;
-
-                    for (int k = 0; k < 2; k++)
-                    {
-                        res += M1[i, k] * M2[k, j];
-                    }
-
-                    Console.Write(res + "\t");
-                }
-                Console.WriteLine();
-            }
-
-            // 5 //
-
-            string expression = Console.ReadLine();
-            expression = expression.Replace(" ", "");
-
-            int answer = 0;
-            int number = 0;
-            int sign = 1;
-
-            for (int i = 0; i < expression.Length; i++)
-            {
-                if (expression[i] >= '0' && expression[i] <= '9')
-                {
-                    number = number * 10 + (expression[i] - '0');
-                }
-                else
-                {
-                    answer += number * sign;
-                    number = 0;
-
-                    if (expression[i] == '+')
-                    {
-                        sign = 1;
-                    }
-                    else if (expression[i] == '-')
-                    {
-                        sign = -1;
-                    }
-                }
-            }
-
-            answer += number * sign;
-
-            Console.WriteLine(answer);
-
-            // 6 //
-
-            string sentence = Console.ReadLine();
-
-            bool first = true;
-
-            for (int i = 0; i < sentence.Length; i++)
-            {
-                if (first && sentence[i] != ' ')
-                {
-                    sentence = sentence.Substring(0, i) +
-                        char.ToUpper(sentence[i]) +
-                        sentence.Substring(i + 1);
-
-                    first = false;
-                }
-
-                if (sentence[i] == '.' || sentence[i] == '!' || sentence[i] == '?')
-                {
-                    first = true;
-                }
-            }
-
-            Console.WriteLine(sentence);
-
-            // 7 //
-
-            string text = Console.ReadLine();
-
-            string word = "";
-            string newText = "";
-            int count = 0;
-
-            for (int i = 0; i < text.Length; i++)
-            {
-                if (char.IsLetter(text[i]))
-                {
-                    word += text[i];
-                }
-                else
-                {
-                    if (word.ToLower() == "die")
-                    {
-                        newText += "***";
-                        count++;
-                    }
-                    else
-                    {
-                        newText += word;
-                    }
-
-                    word = "";
-                    newText += text[i];
-                }
-            }
-
-            if (word.ToLower() == "die")
-            {
-                newText += "***";
-                count++;
-            }
-            else
-            {
-                newText += word;
-            }
-
-            Console.WriteLine(newText);
-            Console.WriteLine(count + " замен слова die");
+            //Random rnd = new Random();
+
+            //// 1 //
+
+            //int[] A = new int[5];
+            //double[,] B = new double[3, 4];
+
+            //for (int i = 0; i < A.Length; i++)
+            //{
+            //    A[i] = int.Parse(Console.ReadLine());
+            //}
+
+            //for (int i = 0; i < B.GetLength(0); i++)
+            //{
+            //    for (int j = 0; j < B.GetLength(1); j++)
+            //    {
+            //        B[i, j] = rnd.Next(0, 101) / 10.0;
+            //    }
+            //}
+
+            //foreach (int item in A)
+            //{
+            //    Console.Write(item + " ");
+            //}
+            //Console.WriteLine();
+
+            //for (int i = 0; i < B.GetLength(0); i++)
+            //{
+            //    for (int j = 0; j < B.GetLength(1); j++)
+            //    {
+            //        Console.Write(B[i, j] + "\t");
+            //    }
+            //    Console.WriteLine();
+            //}
+
+            //double max = A[0];
+            //double min = A[0];
+            //double sum = 0;
+            //double prod = 1;
+            //int even = 0;
+            //double oddColumns = 0;
+
+            //foreach (int item in A)
+            //{
+            //    if (item > max) max = item;
+            //    if (item < min) min = item;
+
+            //    sum += item;
+            //    prod *= item;
+
+            //    if (item % 2 == 0)
+            //    {
+            //        even += item;
+            //    }
+            //}
+
+            //for (int i = 0; i < B.GetLength(0); i++)
+            //{
+            //    for (int j = 0; j < B.GetLength(1); j++)
+            //    {
+            //        if (B[i, j] > max) max = B[i, j];
+            //        if (B[i, j] < min) min = B[i, j];
+
+            //        sum += B[i, j];
+            //        prod *= B[i, j];
+
+            //        if (j % 2 == 0)
+            //        {
+            //            oddColumns += B[i, j];
+            //        }
+            //    }
+            //}
+
+            //Console.WriteLine("Max: " + max);
+            //Console.WriteLine("Min: " + min);
+            //Console.WriteLine("Sum: " + sum);
+            //Console.WriteLine("Prod: " + prod);
+            //Console.WriteLine("Even A: " + even);
+            //Console.WriteLine("Odd columns B: " + oddColumns);
+
+            //// 2 //
+
+            //int[,] arr = new int[5, 5];
+
+            //int minIndex = 0;
+            //int maxIndex = 0;
+
+            //for (int i = 0; i < 5; i++)
+            //{
+            //    for (int j = 0; j < 5; j++)
+            //    {
+            //        arr[i, j] = rnd.Next(-100, 101);
+            //        Console.Write(arr[i, j] + "\t");
+
+            //        int index = i * 5 + j;
+
+            //        if (arr[i, j] < arr[minIndex / 5, minIndex % 5])
+            //        {
+            //            minIndex = index;
+            //        }
+
+            //        if (arr[i, j] > arr[maxIndex / 5, maxIndex % 5])
+            //        {
+            //            maxIndex = index;
+            //        }
+            //    }
+            //    Console.WriteLine();
+            //}
+
+            //int start = minIndex;
+            //int end = maxIndex;
+
+            //if (start > end)
+            //{
+            //    int t = start;
+            //    start = end;
+            //    end = t;
+            //}
+
+            //int sumBetween = 0;
+
+            //for (int i = start + 1; i < end; i++)
+            //{
+            //    sumBetween += arr[i / 5, i % 5];
+            //}
+
+            //Console.WriteLine("Sum: " + sumBetween);
+
+            //// 3 //
+
+            //string s = Console.ReadLine();
+
+            //int shift = 3;
+            //string encrypted = "";
+
+            //for (int i = 0; i < s.Length; i++)
+            //{
+            //    char ch = s[i];
+
+            //    if (ch >= 'a' && ch <= 'z')
+            //    {
+            //        ch = (char)('a' + (ch - 'a' + shift) % 26);
+            //    }
+            //    else if (ch >= 'A' && ch <= 'Z')
+            //    {
+            //        ch = (char)('A' + (ch - 'A' + shift) % 26);
+            //    }
+
+            //    encrypted += ch;
+            //}
+
+            //Console.WriteLine(encrypted);
+
+            //string decrypted = "";
+
+            //for (int i = 0; i < encrypted.Length; i++)
+            //{
+            //    char ch = encrypted[i];
+
+            //    if (ch >= 'a' && ch <= 'z')
+            //    {
+            //        ch = (char)('a' + (ch - 'a' - shift + 26) % 26);
+            //    }
+            //    else if (ch >= 'A' && ch <= 'Z')
+            //    {
+            //        ch = (char)('A' + (ch - 'A' - shift + 26) % 26);
+            //    }
+
+            //    decrypted += ch;
+            //}
+
+            //Console.WriteLine(decrypted);
+
+            //// 4 //
+
+            //int[,] M1 = new int[2, 2];
+            //int[,] M2 = new int[2, 2];
+
+            //for (int i = 0; i < 2; i++)
+            //{
+            //    for (int j = 0; j < 2; j++)
+            //    {
+            //        M1[i, j] = int.Parse(Console.ReadLine());
+            //    }
+            //}
+
+            //for (int i = 0; i < 2; i++)
+            //{
+            //    for (int j = 0; j < 2; j++)
+            //    {
+            //        M2[i, j] = int.Parse(Console.ReadLine());
+            //    }
+            //}
+
+            //int num = int.Parse(Console.ReadLine());
+
+            //for (int i = 0; i < 2; i++)
+            //{
+            //    for (int j = 0; j < 2; j++)
+            //    {
+            //        Console.Write(M1[i, j] * num + "\t");
+            //    }
+            //    Console.WriteLine();
+            //}
+
+            //for (int i = 0; i < 2; i++)
+            //{
+            //    for (int j = 0; j < 2; j++)
+            //    {
+            //        Console.Write((M1[i, j] + M2[i, j]) + "\t");
+            //    }
+            //    Console.WriteLine();
+            //}
+
+            //for (int i = 0; i < 2; i++)
+            //{
+            //    for (int j = 0; j < 2; j++)
+            //    {
+            //        int res = 0;
+
+            //        for (int k = 0; k < 2; k++)
+            //        {
+            //            res += M1[i, k] * M2[k, j];
+            //        }
+
+            //        Console.Write(res + "\t");
+            //    }
+            //    Console.WriteLine();
+            //}
+
+            //// 5 //
+
+            //string expression = Console.ReadLine();
+            //expression = expression.Replace(" ", "");
+
+            //int answer = 0;
+            //int number = 0;
+            //int sign = 1;
+
+            //for (int i = 0; i < expression.Length; i++)
+            //{
+            //    if (expression[i] >= '0' && expression[i] <= '9')
+            //    {
+            //        number = number * 10 + (expression[i] - '0');
+            //    }
+            //    else
+            //    {
+            //        answer += number * sign;
+            //        number = 0;
+
+            //        if (expression[i] == '+')
+            //        {
+            //            sign = 1;
+            //        }
+            //        else if (expression[i] == '-')
+            //        {
+            //            sign = -1;
+            //        }
+            //    }
+            //}
+
+            //answer += number * sign;
+
+            //Console.WriteLine(answer);
+
+            //// 6 //
+
+            //string sentence = Console.ReadLine();
+
+            //bool first = true;
+
+            //for (int i = 0; i < sentence.Length; i++)
+            //{
+            //    if (first && sentence[i] != ' ')
+            //    {
+            //        sentence = sentence.Substring(0, i) +
+            //            char.ToUpper(sentence[i]) +
+            //            sentence.Substring(i + 1);
+
+            //        first = false;
+            //    }
+
+            //    if (sentence[i] == '.' || sentence[i] == '!' || sentence[i] == '?')
+            //    {
+            //        first = true;
+            //    }
+            //}
+
+            //Console.WriteLine(sentence);
+
+            //// 7 //
+
+            //string text = Console.ReadLine();
+
+            //string word = "";
+            //string newText = "";
+            //int count = 0;
+
+            //for (int i = 0; i < text.Length; i++)
+            //{
+            //    if (char.IsLetter(text[i]))
+            //    {
+            //        word += text[i];
+            //    }
+            //    else
+            //    {
+            //        if (word.ToLower() == "die")
+            //        {
+            //            newText += "***";
+            //            count++;
+            //        }
+            //        else
+            //        {
+            //            newText += word;
+            //        }
+
+            //        word = "";
+            //        newText += text[i];
+            //    }
+            //}
+
+            //if (word.ToLower() == "die")
+            //{
+            //    newText += "***";
+            //    count++;
+            //}
+            //else
+            //{
+            //    newText += word;
+            //}
+
+            //Console.WriteLine(newText);
+            //Console.WriteLine(count + " замен слова die");
 
 
 
