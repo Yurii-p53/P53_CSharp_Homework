@@ -20,37 +20,253 @@ namespace P53_CSharp
             Console.Clear();
 
 
+
+
+            //1
+            try
+            {
+                Console.WriteLine("2 - bin, 8 - oct, 10 - dec, 16 - hex");
+
+                Console.Write("з: ");
+                int a = Int32.Parse(Console.ReadLine());
+
+                Console.Write("в: ");
+                int b = Int32.Parse(Console.ReadLine());
+
+                Console.Write("число: ");
+                string num = Console.ReadLine();
+
+                bool minus = num.StartsWith("-");
+
+                if (minus)
+                    num = num.Substring(1);
+
+                long res = Convert.ToInt64(num, a);
+
+                if (res < 0)
+                    throw new OverflowException();
+
+                if (minus)
+                    res = -res;
+
+                if (res > Int32.MaxValue || res < Int32.MinValue)
+                    throw new OverflowException();
+
+                string result = Convert.ToString(Math.Abs(res), b);
+
+                if (res < 0)
+                    result = "-" + result;
+
+                Console.WriteLine($"res: {result}");
+            }
+            catch (OverflowException)
+            {
+                Console.WriteLine("за межами int");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("error");
+            }
+
+
+
+            // 2
+            Console.Write("слово: ");
+            string num = Console.ReadLine().ToLower();
+
+            switch (num)
+            {
+                case "zero":
+                    Console.WriteLine(0);
+                    break;
+                case "one":
+                    Console.WriteLine(1);
+                    break;
+                case "two":
+                    Console.WriteLine(2);
+                    break;
+                case "three":
+                    Console.WriteLine(3);
+                    break;
+                case "four":
+                    Console.WriteLine(4);
+                    break;
+                case "five":
+                    Console.WriteLine(5);
+                    break;
+                case "six":
+                    Console.WriteLine(6);
+                    break;
+                case "seven":
+                    Console.WriteLine(7);
+                    break;
+                case "eight":
+                    Console.WriteLine(8);
+                    break;
+                case "nine":
+                    Console.WriteLine(9);
+                    break;
+                default:
+                    Console.WriteLine("error");
+                    break;
+            }
+
+            // 3
+
+            try
+            {
+                Passport passport = new Passport(
+                    "AB123456",
+                    "Садовий Юрій",
+                    new DateOnly(2000, 5, 15),
+                    new DateOnly(2025, 10, 20));
+
+                passport.print();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+
+
+
+            // 4
+
+            try
+            {
+                Console.Write("вираз: ");
+                string s = Console.ReadLine();
+
+                string[] op = { "<=", ">=", "==", "!=", "<", ">" };
+                string oper = "";
+
+                foreach (string item in op)
+                {
+                    if (s.Contains(item))
+                    {
+                        oper = item;
+                        break;
+                    }
+                }
+
+                if (oper == "")
+                    throw new Exception("невірний оператор");
+
+                string[] parts = s.Split(oper, StringSplitOptions.None);
+
+                if (parts.Length != 2)
+                    throw new Exception("невірний вираз");
+
+                int a = Int32.Parse(parts[0]);
+                int b = Int32.Parse(parts[1]);
+
+                bool res = false;
+
+                switch (oper)
+                {
+                    case "<":
+                        res = a < b;
+                        break;
+                    case ">":
+                        res = a > b;
+                        break;
+                    case "<=":
+                        res = a <= b;
+                        break;
+                    case ">=":
+                        res = a >= b;
+                        break;
+                    case "==":
+                        res = a == b;
+                        break;
+                    case "!=":
+                        res = a != b;
+                        break;
+                }
+
+                Console.WriteLine(res.ToString().ToLower());
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"error: {ex.Message}");
+            }
+
+
+
+            // 5
+
+            try
+            {
+                BankAccount acc = new BankAccount();
+
+                acc.open(1000);
+                acc.print();
+
+                acc.add(500);
+                acc.print();
+
+                acc.minus(300);
+                acc.print();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"error: {ex.Message}");
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             // 1
 
 
 
-            Vector vector = new Vector();
+            //Vector vector = new Vector();
 
-            int[] a = { 1, 2, 3 };
-            int[] b = { 4, 5 };
+            //int[] a = { 1, 2, 3 };
+            //int[] b = { 4, 5 };
 
-            Console.WriteLine("Одновим вектори:");
+            //Console.WriteLine("Одновим вектори:");
 
-            Console.WriteLine("+:");
-            vector.print(vector.sum(a, b));
+            //Console.WriteLine("+:");
+            //vector.print(vector.sum(a, b));
 
-            Console.WriteLine("-:");
-            vector.print(vector.minus(a, b));
+            //Console.WriteLine("-:");
+            //vector.print(vector.minus(a, b));
 
-            Console.WriteLine($"Скалярний добуток: {vector.scalar(a, b)}");
+            //Console.WriteLine($"Скалярний добуток: {vector.scalar(a, b)}");
 
-            int[,] c = { { 1, 2 }, { 3, 4 } };
-            int[,] d = { { 5, 6 }, { 7, 8 } };
+            //int[,] c = { { 1, 2 }, { 3, 4 } };
+            //int[,] d = { { 5, 6 }, { 7, 8 } };
 
-            Console.WriteLine("Двовимірні вектори:");
+            //Console.WriteLine("Двовимірні вектори:");
 
-            Console.WriteLine("+:");
-            vector.print(vector.sum(c, d));
+            //Console.WriteLine("+:");
+            //vector.print(vector.sum(c, d));
 
-            Console.WriteLine("-:");
-            vector.print(vector.minus(c, d));
+            //Console.WriteLine("-:");
+            //vector.print(vector.minus(c, d));
 
-            Console.WriteLine($"Скалярний добуток: {vector.scalar(c, d)}");
+            //Console.WriteLine($"Скалярний добуток: {vector.scalar(c, d)}");
 
 
 
@@ -61,21 +277,21 @@ namespace P53_CSharp
 
             // 2
 
-            Matrix matrix = new Matrix(2, 3);
+            //Matrix matrix = new Matrix(2, 3);
 
-            matrix.input();
+            //matrix.input();
 
-            Console.WriteLine("Матриця:");
-            matrix.print();
+            //Console.WriteLine("Матриця:");
+            //matrix.print();
 
-            Console.WriteLine($"Max: {matrix.max()}");
-            Console.WriteLine($"Min: {matrix.min()}");
+            //Console.WriteLine($"Max: {matrix.max()}");
+            //Console.WriteLine($"Min: {matrix.min()}");
 
-            Console.WriteLine("Перший рядок:");
-            matrix.print(0);
+            //Console.WriteLine("Перший рядок:");
+            //matrix.print(0);
 
-            Console.WriteLine($"Max: {matrix.max(0)}");
-            Console.WriteLine($"Min: {matrix.min(0)}");
+            //Console.WriteLine($"Max: {matrix.max(0)}");
+            //Console.WriteLine($"Min: {matrix.min(0)}");
 
 
 
